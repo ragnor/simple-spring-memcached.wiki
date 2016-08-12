@@ -5,32 +5,32 @@
 
 ## Version 3.6.0 (09-06-2015)
 
-  1. Support objects greater than 1MB (~~[issue 38](https://github.com/ragnor/simple-spring-memcached/issues/38)~~).
-  1. Disable SSM via property (~~[issue 39](https://github.com/ragnor/simple-spring-memcached/issues/39)~~).
-  1. Support binary protocol in jmemcached-maven-plugin (~~[issue 40](https://github.com/ragnor/simple-spring-memcached/issues/40)~~).
-  1. Fix cache name or alias as a prefix in key for @ReadThroughMultiCache (~~[issue 42](https://github.com/ragnor/simple-spring-memcached/issues/42)~~).
-  1. Fix compatibility issue with Spring 4.1 Cache Abstraction (~~[issue 43](https://github.com/ragnor/simple-spring-memcached/issues/43)~~).
-  1. Support building on Java 8 (~~[issue 46](https://github.com/ragnor/simple-spring-memcached/issues/46)~~).
+  1. Support objects greater than 1MB ([issue 38](https://github.com/ragnor/simple-spring-memcached/issues/38)).
+  1. Disable SSM via property ([issue 39](https://github.com/ragnor/simple-spring-memcached/issues/39)).
+  1. Support binary protocol in jmemcached-maven-plugin ([issue 40](https://github.com/ragnor/simple-spring-memcached/issues/40)).
+  1. Fix cache name or alias as a prefix in key for @ReadThroughMultiCache ([issue 42](https://github.com/ragnor/simple-spring-memcached/issues/42)).
+  1. Fix compatibility issue with Spring 4.1 Cache Abstraction ([issue 43](https://github.com/ragnor/simple-spring-memcached/issues/43)).
+  1. Support building on Java 8 ([issue 46](https://github.com/ragnor/simple-spring-memcached/issues/46)).
   1. Update spymemcached to 2.11.7
 
 <br />
 
 ## Version 3.5.0 (15-06-2014)
   1. Add new provider for AWS ElastiCache Cluster Client with memcached instances auto discovery feature.
-  1. Fix NPE when using ssm.cache.disable=true and SSM as Spring Cache backend (~~[issue 35](https://github.com/ragnor/simple-spring-memcached/issues/35)~~).
-  1. Expose native memcached client (~~[issue 36](https://github.com/ragnor/simple-spring-memcached/issues/36)~~).
-  1. Remove one again redundant dependency to aspectjrt (~~[issue 31](https://github.com/ragnor/simple-spring-memcached/issues/31)~~).
+  1. Fix NPE when using ssm.cache.disable=true and SSM as Spring Cache backend ([issue 35](https://github.com/ragnor/simple-spring-memcached/issues/35)).
+  1. Expose native memcached client ([issue 36](https://github.com/ragnor/simple-spring-memcached/issues/36)).
+  1. Remove one again redundant dependency to aspectjrt ([issue 31](https://github.com/ragnor/simple-spring-memcached/issues/31)).
   1. Update xmemcached to 2.0.0.
   1. Update spymemcached to 2.11.3.
 
 <br />
 
 ## Version 3.4.0 (28-03-2014)
-  1. Update jackson from 1.9.x to latest 2.3.x ([issue \1](https://github.com/ragnor/simple-spring-memcached/issues/\1)).
+  1. Update jackson from 1.9.x to latest 2.3.x ([issue 28](https://github.com/ragnor/simple-spring-memcached/issues/28)).
   1. Custom json/jackson serializers are not called ([issue 29](https://github.com/ragnor/simple-spring-memcached/issues/29)).
   1. MetricCollector support for spymemcached ([issue 30](https://github.com/ragnor/simple-spring-memcached/issues/30)).
   1. Remove redundant dependency to aspectjrt ([issue 31](https://github.com/ragnor/simple-spring-memcached/issues/31)).
-  1. Target execution method should not interrupt if memcached server is not reachable (~~[issue 32](https://github.com/ragnor/simple-spring-memcached/issues/32)~~).
+  1. Target execution method should not interrupt if memcached server is not reachable ([issue 32](https://github.com/ragnor/simple-spring-memcached/issues/32)).
   1. Update spymemcached to 2.10.6.
   1. Fix compatibility issue with Spring 4.0 Cache Abstraction.
 
