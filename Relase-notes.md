@@ -3,6 +3,18 @@
 
 ---
 
+## Version 3.6.1 (12-08-2016)
+  1. Fix compatibility issue with Spring 4.3 Cache Abstraction (#61).
+  1. Accept disableCache settings (#48).
+  1. Fix runtime exceptions when cache is disabled (#50).
+  1. Add warning when collection parameter is used to generate key for non *MultiCache (#53).
+  1. Make cacheBase optional if only Spring Cache annotations are used (#52, #53).  
+  1. Update spymemcached to 2.12.1.
+  1. Update xmemcached to 2.0.1. 
+  1. Change junit to test dependency only (#47).
+
+<br />
+
 ## Version 3.6.0 (09-06-2015)
 
   1. Support objects greater than 1MB ([issue 38](https://github.com/ragnor/simple-spring-memcached/issues/38)).
