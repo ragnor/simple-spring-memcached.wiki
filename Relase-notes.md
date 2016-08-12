@@ -4,14 +4,14 @@
 ---
 
 ## Version 3.6.1 (12-08-2016)
-  1. Fix compatibility issue with Spring 4.3 Cache Abstraction (#61).
-  1. Accept disableCache settings (#48).
-  1. Fix runtime exceptions when cache is disabled (#50).
-  1. Add warning when collection parameter is used to generate key for non *MultiCache (#53).
-  1. Make cacheBase optional if only Spring Cache annotations are used (#52, #53).  
+  1. Fix compatibility issue with Spring 4.3 Cache Abstraction [#61](../../issues/61).
+  1. Accept disableCache settings [#48](../../issues/48).
+  1. Fix runtime exceptions when cache is disabled [#50](../../issues/50).
+  1. Add warning when collection parameter is used to generate key for non *MultiCache [#53](../../issues/53).
+  1. Make cacheBase optional if only Spring Cache annotations are used [#52](../../issues/52), [#58](../../issues/58).  
   1. Update spymemcached to 2.12.1.
   1. Update xmemcached to 2.0.1. 
-  1. Change junit to test dependency only (#47).
+  1. Change junit to test dependency only [#47](../../issues/47).
 
 <br />
 
