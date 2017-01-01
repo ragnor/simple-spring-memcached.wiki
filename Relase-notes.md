@@ -2,6 +2,12 @@
 
 
 ---
+## Version 3.x (upcoming)
+1. Support integration with Spring Cache abstraction 4.3.x.
+1. Upgrade xmemcached to 2.2.0.
+1. Upgrade elasticache-java-cluster-client to 1.1.1.
+
+<br />
 
 ## Version 3.6.1 (12-08-2016)
   1. Fix compatibility issue with Spring 4.3 Cache Abstraction [#61](../../issues/61).
