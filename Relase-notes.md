@@ -4,7 +4,8 @@
 ---
 ## Version 3.x (upcoming)
 1. Support integration with Spring Cache abstraction 4.3.x.
-1. Upgrade xmemcached to 2.2.0.
+1. Upgrade xmemcached to 2.3.1.
+1. Upgrade spymemcached to 2.12.3.
 1. Upgrade elasticache-java-cluster-client to 1.1.1.
 
 <br />
