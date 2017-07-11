@@ -3,7 +3,9 @@
 
 ---
 ## Version 3.x (upcoming)
+1. Change minimal Java version from 1.6 to 1.7.
 1. Support integration with Spring Cache abstraction 4.3.x.
+1. Upgrade required Spring version to 4.3.9 and Jackson to 2.8.9.
 1. Upgrade xmemcached to 2.3.1.
 1. Upgrade spymemcached to 2.12.3.
 1. Upgrade elasticache-java-cluster-client to 1.1.1.
