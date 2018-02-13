@@ -11,7 +11,7 @@ The first thing you'll need, of course, is at least one running Memcached server
 
 In addition to the Simple-Spring-Memcached JAR files, the following libraries must be accessible (if maven is used you can skip it because all libraries will be included automatically):
   * Spring is an assumed dependency, and this project was built against the 4.3.9.RELEASE version. A Spring library that is 4.3.9.RELEASE compatible must included be on the classpath.
-  * AspectJ library is also required, and this project was built against the 1.6.9 versions. This library may have version dependencies with your Spring version, so you are free to add whatever versions are necessary to the classpath.
+  * AspectJ library is also required, and this project was built against the 1.8.9 versions. This library may have version dependencies with your Spring version, so you are free to add whatever versions are necessary to the classpath.
   * This project uses Simple Logging Facade for Java (SLF4J), and is built against [SLF4J](http://www.slf4j.org/), though you are welcome to provide any other implementation.
 
 Next step is to choose one of the available java memcached providers. Using Simple Spring Memcached requires adding only one extra dependency to your project's pom (one of the below providers).
