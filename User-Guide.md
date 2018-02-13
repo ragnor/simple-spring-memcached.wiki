@@ -19,9 +19,9 @@ Sample cache zones definition:
 	xmlns:aop="http://www.springframework.org/schema/aop"
 	xsi:schemaLocation="
 	       http://www.springframework.org/schema/beans
-               http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+               http://www.springframework.org/schema/beans/spring-beans-4.3.xsd
 	       http://www.springframework.org/schema/aop 
-               http://www.springframework.org/schema/aop/spring-aop-3.0.xsd">
+               http://www.springframework.org/schema/aop/spring-aop-4.3.xsd">
 
 	<aop:aspectj-autoproxy />
 	<bean name="memcachedClient1" class="com.google.code.ssm.CacheFactory">
@@ -70,15 +70,15 @@ Sample cache zones definition:
 
 By default all objects stored in cache are serialized/deserialized using standard java serialization, so **should** implement   `java.io.Serializable` in the very least, but it is [highly recommended](http://www.onjava.com/pub/a/onjava/excerpt/JavaRMI_10/index.html?page=5) that you implement `java.io.Externalizable` in as many classes of the cache data as is possible.
 
-Saved object may be serialized to json which make it smaller and human readable. In this case [jackson](http://wiki.fasterxml.com/JacksonHome) library is used. To enable json serialization annotate method with [@UseJson](https://simple-spring-memcached.googlecode.com/svn/docs/3.1.0/apidocs/com/google/code/ssm/api/format/UseJson.html) and define map of [JsonTranscoders](https://simple-spring-memcached.googlecode.com/svn/docs/3.1.0/apidocs/com/google/code/ssm/transcoders/JsonTranscoder.html) in [CacheFactory](https://simple-spring-memcached.googlecode.com/svn/docs/3.1.0/apidocs/index.html?com/google/code/ssm/CacheFactory.html), one transcoder for each type.
+Saved object may be serialized to json which make it smaller and human readable. In this case [jackson](http://wiki.fasterxml.com/JacksonHome) library is used. To enable json serialization define [JsonTranscoders](http://ragnor.github.io/simple-spring-memcached/index.html?com/google/code/ssm/transcoders/JsonTranscoder.html) in [CacheFactory](http://ragnor.github.io/simple-spring-memcached/index.html?com/google/code/ssm/CacheFactory.html) or just set [CacheFactory.defaultSerializationType](http://ragnor.github.io/simple-spring-memcached/index.html?com/google/code/ssm/CacheFactory.html) to JSON.
 
 Keep in mind that all methods that operate on given type of cached data should use the same serialization, otherwise cache may be useless.
 
 # Runtime node switching
-Memcached instances used by each cache zone can be change on the fly without redeploying or restarting application. This is available by invoking [changeAddresses](https://simple-spring-memcached.googlecode.com/svn/docs/3.1.0/apidocs/com/google/code/ssm/CacheFactory.html#changeAddresses(java.util.List)) method on cache factory. <br />
+Memcached instances used by each cache zone can be change on the fly without redeploying or restarting application. This is available by invoking [changeAddresses](http://ragnor.github.io/simple-spring-memcached/index.html?com/google/code/ssm/CacheFactory.html) method on cache factory. <br />
 One of the way of updating addresses is to define memcacheds' IPs in JNDI and periodically check if they have changed. To do this:
-  * use [JndiAddressProvider](https://simple-spring-memcached.googlecode.com/svn/docs/3.1.0/apidocs/com/google/code/ssm/config/JndiAddressProvider.html) as a address provider in [cache factory](https://simple-spring-memcached.googlecode.com/svn/docs/3.1.0/apidocs/com/google/code/ssm/CacheFactory.html#setAddressProvider(com.google.code.ssm.config.AddressProvider))
-  * define [JndiChangeNotifier](https://simple-spring-memcached.googlecode.com/svn/docs/3.1.0/apidocs/com/google/code/ssm/util/jndi/JndiChangeNotifier.html) and set it in [cache factory](https://simple-spring-memcached.googlecode.com/svn/docs/3.1.0/apidocs/com/google/code/ssm/CacheFactory.html#setAddressChangeNotifier(com.google.code.ssm.config.AddressChangeNotifier))
+  * use [JndiAddressProvider](http://ragnor.github.io/simple-spring-memcached/index.html?com/google/code/ssm/config/JndiAddressProvider.html) as a address provider in [cache factory](http://ragnor.github.io/simple-spring-memcached/index.html?com/google/code/ssm/CacheFactory.html#setAddressProvider(com.google.code.ssm.config.AddressProvider))
+  * define [JndiChangeNotifier](http://ragnor.github.io/simple-spring-memcached/index.html?com/google/code/ssm/util/jndi/JndiChangeNotifier.html) and set it in [cache factory](http://ragnor.github.io/simple-spring-memcached/index.html?com/google/code/ssm/CacheFactory.html#setAddressChangeNotifier(com.google.code.ssm.config.AddressChangeNotifier))
   * set up some mechanism to invoke defined JndiChangeNotifier periodically ([quartz](http://quartz-scheduler.org/))
 
 Sample configuration using quartz 1.8.5 and spring context support
@@ -88,9 +88,9 @@ Sample configuration using quartz 1.8.5 and spring context support
         xmlns:aop="http://www.springframework.org/schema/aop"
         xsi:schemaLocation="
                http://www.springframework.org/schema/beans
-               http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+               http://www.springframework.org/schema/beans/spring-beans-4.3.xsd
                http://www.springframework.org/schema/aop 
-               http://www.springframework.org/schema/aop/spring-aop-3.0.xsd">
+               http://www.springframework.org/schema/aop/spring-aop-4.3.xsd">
 
         <aop:aspectj-autoproxy />
         <bean id="jndiChangeNotifier" class="com.google.code.ssm.util.jndi.JndiChangeNotifier">
