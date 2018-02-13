@@ -2,10 +2,17 @@
 
 
 ---
-## Version 3.x (upcoming)
-1. Change minimal Java version from 1.6 to 1.8.
-1. Support integration with Spring Cache abstraction 4.3.x.
-1. Upgrade required Spring version to 4.3.9 and Jackson to 2.8.9.
+## Version 4.x (upcoming)
+1. ....
+
+<br />
+
+## Version 4.0.0 (13-02-2018)
+1. Support for java base configuration (AbstractSSMConfiguration) [#25](../../issues/25).
+1. Improve exceptions handling in Spring Cache Abstraction integration layer [#65](../../issues/65) [#73](../../issues/73).
+1. Change minimal Java version from 1.6 to 8.
+1. Support integration with Spring Cache abstraction 5.0.x and 4.3.x.
+1. Upgrade required (minimal) Spring version to 4.3.9 and Jackson to 2.8.9 [#64](../../issues/64).
 1. Upgrade xmemcached to 2.4.0.
 1. Upgrade spymemcached to 2.12.3.
 1. Upgrade elasticache-java-cluster-client to 1.1.1.
