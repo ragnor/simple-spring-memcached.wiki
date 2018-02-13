@@ -10,8 +10,8 @@ This project enables caching in Spring-managed beans, by using Java 5 Annotation
 The first thing you'll need, of course, is at least one running Memcached server. (Installation and usage instructions may be found [on the memcached project page](http://memcached.org/).)
 
 In addition to the Simple-Spring-Memcached JAR files, the following libraries must be accessible (if maven is used you can skip it because all libraries will be included automatically):
-  * Spring is an assumed dependency, and this project was built against the 3.0.7.RELEASE version. A Spring library that is 3.0.7.RELEASE compatible must included be on the classpath. For **spring-cache** module Spring 3.1.3.RELEASE is required.
-  * Two AspectJ libraries are also required, and this project was built against the 1.6.8 versions. These libraries may have version dependencies with your Spring version, so you are free to add whatever versions are necessary to the classpath.
+  * Spring is an assumed dependency, and this project was built against the 4.3.9.RELEASE version. A Spring library that is 4.3.9.RELEASE compatible must included be on the classpath.
+  * AspectJ library is also required, and this project was built against the 1.6.9 versions. This library may have version dependencies with your Spring version, so you are free to add whatever versions are necessary to the classpath.
   * This project uses Simple Logging Facade for Java (SLF4J), and is built against [SLF4J](http://www.slf4j.org/), though you are welcome to provide any other implementation.
 
 Next step is to choose one of the available java memcached providers. Using Simple Spring Memcached requires adding only one extra dependency to your project's pom (one of the below providers).
@@ -23,10 +23,10 @@ For [spymemcached](https://github.com/couchbase/spymemcached) add dependency:
 <dependency>
   <groupId>com.google.code.simple-spring-memcached</groupId>
   <artifactId>spymemcached-provider</artifactId>
-  <version>3.6.1</version>
+  <version>4.0.0</version>
 </dependency>
 ```
-It uses _spymemcached 2.12.1_.
+It uses _spymemcached 2.12.3_.
 
   * xmemcached:
 
@@ -35,10 +35,10 @@ For [xmemcached](https://github.com/killme2008/xmemcached) add dependency:
 <dependency>
   <groupId>com.google.code.simple-spring-memcached</groupId>
   <artifactId>xmemcached-provider</artifactId>
-  <version>3.6.1</version>
+  <version>4.0.0</version>
 </dependency>	
 ```
-It uses _xmemcached 2.0.1_.
+It uses _xmemcached 2.4.0_.
 
   * aws-elasticache:
 
@@ -48,24 +48,24 @@ For [aws-elasticache](https://github.com/amazonwebservices/aws-elasticache-clust
 <dependency>
   <groupId>com.google.code.simple-spring-memcached</groupId>
   <artifactId>aws-elasticache-provider</artifactId>
-  <version>3.6.1</version>
+  <version>4.0.0</version>
 </dependency>	
 ```
-It uses _elasticache-java-cluster-client 1.0.61.0_.
+It uses _elasticache-java-cluster-client 1.1.1_.
 
 # Configuration
 You will need to inform your `ApplicationContext` of Simple-Spring-Memcached's configuration. This is done with an `import` configuration directive:
 ```
 <import resource="simplesm-context.xml" />
 ```
-The xml file is available in simple-spring-memcached-3.6.1.jar.
+The xml file is available in simple-spring-memcached-4.0.0.jar.
 
 Simple-Spring-Memcached also requires an annotation to enable AOP access, which in turn requires the AOP namespace being defined:
 ```
 <beans xmlns="http://www.springframework.org/schema/beans" 
     xmlns:aop="http://www.springframework.org/schema/aop"
     xsi:schemaLocation="http://www.springframework.org/schema/aop
-              http://www.springframework.org/schema/aop/spring-aop-3.0.xsd">
+              http://www.springframework.org/schema/aop/spring-aop-4.3.xsd">
 
   <aop:aspectj-autoproxy />
        
@@ -81,9 +81,9 @@ In order to tell Simple-Spring-Memcached about the specifics of **your** environ
 	xmlns:aop="http://www.springframework.org/schema/aop"
 	xsi:schemaLocation="
 	   http://www.springframework.org/schema/beans
-           http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+           http://www.springframework.org/schema/beans/spring-beans-4.3.xsd
 	   http://www.springframework.org/schema/aop 
-           http://www.springframework.org/schema/aop/spring-aop-3.0.xsd">
+           http://www.springframework.org/schema/aop/spring-aop-4.3.xsd">
 
   <import resource="simplesm-context.xml" />
 
@@ -113,9 +113,9 @@ In order to tell Simple-Spring-Memcached about the specifics of **your** environ
 	xmlns:aop="http://www.springframework.org/schema/aop"
 	xsi:schemaLocation="
 	   http://www.springframework.org/schema/beans
-           http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+           http://www.springframework.org/schema/beans/spring-beans-4.3.xsd
 	   http://www.springframework.org/schema/aop 
-           http://www.springframework.org/schema/aop/spring-aop-3.0.xsd">
+           http://www.springframework.org/schema/aop/spring-aop-4.3.xsd">
 
   <import resource="simplesm-context.xml" />
 
@@ -145,9 +145,9 @@ In order to tell Simple-Spring-Memcached about the specifics of **your** environ
 	xmlns:aop="http://www.springframework.org/schema/aop"
 	xsi:schemaLocation="
 	   http://www.springframework.org/schema/beans
-           http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+           http://www.springframework.org/schema/beans/spring-beans-4.3.xsd
 	   http://www.springframework.org/schema/aop 
-           http://www.springframework.org/schema/aop/spring-aop-3.0.xsd">
+           http://www.springframework.org/schema/aop/spring-aop-4.3.xsd">
 
   <import resource="simplesm-context.xml" />
 
@@ -270,7 +270,7 @@ mvn test -Pspymemcached -Dssm.defaultSerializationType=PROVIDER
 ```
 
 # Spring 3.1 Cache Integration
-Spring 3.1 introduced new [cache abstraction](http://static.springsource.org/spring/docs/3.1.2.RELEASE/spring-framework-reference/html/cache.html). Out of the box spring provides integration with two storages ConcurrentMap and [ehcache](http://ehcache.org/). Simple Spring Memcached can be used as another storage. Using SSM users of Spring 3.1 Cache can store data in memcached.
+Spring 3.1 introduced new [cache abstraction](http://static.springsource.org/spring/docs/3.1.2.RELEASE/spring-framework-reference/html/cache.html). Out of the box spring provides integration with two storages ConcurrentMap and [ehcache](http://ehcache.org/). Simple Spring Memcached can be used as another storage. Using SSM users of Spring Cache can store data in memcached.
 
 ## Dependency
 Similar to standard usage of SSM you need to choose one of available java memcached providers.
@@ -280,12 +280,12 @@ Similar to standard usage of SSM you need to choose one of available java memcac
 <dependency>
   <groupId>com.google.code.simple-spring-memcached</groupId>
   <artifactId>spring-cache</artifactId>
-  <version>3.6.1</version>
+  <version>4.0.0</version>
 </dependency>
 <dependency>
   <groupId>com.google.code.simple-spring-memcached</groupId>
   <artifactId>spymemcached-provider</artifactId>
-  <version>3.6.1</version>
+  <version>4.0.0</version>
 </dependency>
 ```
 
@@ -294,12 +294,12 @@ Similar to standard usage of SSM you need to choose one of available java memcac
 <dependency>
   <groupId>com.google.code.simple-spring-memcached</groupId>
   <artifactId>spring-cache</artifactId>
-  <version>3.6.1</version>
+  <version>4.0.0</version>
 </dependency>
 <dependency>
   <groupId>com.google.code.simple-spring-memcached</groupId>
   <artifactId>xmemcached-provider</artifactId>
-  <version>3.6.1</version>
+  <version>4.0.0</version>
 </dependency>	
 ```
 
@@ -308,19 +308,19 @@ Similar to standard usage of SSM you need to choose one of available java memcac
 <dependency>
   <groupId>com.google.code.simple-spring-memcached</groupId>
   <artifactId>spring-cache</artifactId>
-  <version>3.6.1</version>
+  <version>4.0.0</version>
 </dependency>
 <dependency>
   <groupId>com.google.code.simple-spring-memcached</groupId>
   <artifactId>aws-elasticache-provider</artifactId>
-  <version>3.6.1</version>
+  <version>4.0.0</version>
 </dependency>	
 ```
 
 ## Settings
-If SSM is used only through Spring 3.1 Cache abstraction importing `simplesm-context.xml` is not required but then `depends-on="cacheBase"` should be removed from `defaultCache` definition. If `simplesm-context.xml` isn't imported some SSM settings may not be honoured.
+If SSM is used only through Spring Cache abstraction importing `simplesm-context.xml` is not required but then `depends-on="cacheBase"` should be removed from `defaultCache` definition. If `simplesm-context.xml` isn't imported some SSM settings may not be honoured.
 
-Annotations provided by Spring 3.1 Cache abstraction ([@Cacheable](http://static.springsource.org/spring/docs/3.1.x/javadoc-api/index.html?org/springframework/cache/annotation/Cacheable.html) and [@CachePut](http://static.springsource.org/spring/docs/3.1.x/javadoc-api/index.html?org/springframework/cache/annotation/CachePut.html)) don't allow to pass expiration time. SSM and memcached required expiration time in some operations so it has to be set somehow. The simplest way is to set default expiration time on cache while creating `SSMCache` object. This expiration will be used in all operations on the cache.
+Annotations provided by Spring Cache abstraction ([@Cacheable](http://static.springsource.org/spring/docs/4.3.x/javadoc-api/index.html?org/springframework/cache/annotation/Cacheable.html) and [@CachePut](http://static.springsource.org/spring/docs/4.3.x/javadoc-api/index.html?org/springframework/cache/annotation/CachePut.html)) don't allow to pass expiration time. SSM and memcached required expiration time in some operations so it has to be set somehow. The simplest way is to set default expiration time on cache while creating `SSMCache` object. This expiration will be used in all operations on the cache.
 
 
 Memcached doesn't support cache zones or cache namespaces, so there's no such operation like clearing only some part of data stored in zone/namespace, only all data stored by memcached instance can be removed. SSM provides concept of [cache zone](http://code.google.com/p/simple-spring-memcached/wiki/UserGuide#Cache_zone). The name of the cache zone is mapped to the value parameter in Spring Cache annotations. Different cache zones may use common memcached servers. Such overlapping should be avoided because flushing all data from one cache zone removes also some (or all) data from another cache zone that use the same memcached instances. To protect from such case by default `@CacheEvict(..., "allEntries" = true)` doesn't work. To enable it set `allowClear=true` on `SSMCache`.
@@ -333,11 +333,11 @@ Memcached doesn't support cache zones or cache namespaces, so there's no such op
 	xmlns:context="http://www.springframework.org/schema/context" xmlns:cache="http://www.springframework.org/schema/cache"
 	xsi:schemaLocation="
   	   http://www.springframework.org/schema/beans
-           http://www.springframework.org/schema/beans/spring-beans-3.1.xsd
+           http://www.springframework.org/schema/beans/spring-beans-4.3.xsd
            http://www.springframework.org/schema/context
-           http://www.springframework.org/schema/context/spring-context-3.1.xsd
+           http://www.springframework.org/schema/context/spring-context-4.3.xsd
            http://www.springframework.org/schema/cache 
-           http://www.springframework.org/schema/cache/spring-cache-3.1.xsd">
+           http://www.springframework.org/schema/cache/spring-cache-4.3.xsd">
 
   <cache:annotation-driven />
   
@@ -384,11 +384,11 @@ Memcached doesn't support cache zones or cache namespaces, so there's no such op
 	xmlns:context="http://www.springframework.org/schema/context" xmlns:cache="http://www.springframework.org/schema/cache"
 	xsi:schemaLocation="
   	   http://www.springframework.org/schema/beans
-           http://www.springframework.org/schema/beans/spring-beans-3.1.xsd
+           http://www.springframework.org/schema/beans/spring-beans-4.3.xsd
            http://www.springframework.org/schema/context
-           http://www.springframework.org/schema/context/spring-context-3.1.xsd
+           http://www.springframework.org/schema/context/spring-context-4.3.xsd
            http://www.springframework.org/schema/cache 
-           http://www.springframework.org/schema/cache/spring-cache-3.1.xsd">
+           http://www.springframework.org/schema/cache/spring-cache-4.3.xsd">
 
   <cache:annotation-driven />
   
@@ -435,11 +435,11 @@ Memcached doesn't support cache zones or cache namespaces, so there's no such op
 	xmlns:context="http://www.springframework.org/schema/context" xmlns:cache="http://www.springframework.org/schema/cache"
 	xsi:schemaLocation="
   	   http://www.springframework.org/schema/beans
-           http://www.springframework.org/schema/beans/spring-beans-3.1.xsd
+           http://www.springframework.org/schema/beans/spring-beans-4.3.xsd
            http://www.springframework.org/schema/context
-           http://www.springframework.org/schema/context/spring-context-3.1.xsd
+           http://www.springframework.org/schema/context/spring-context-4.3.xsd
            http://www.springframework.org/schema/cache 
-           http://www.springframework.org/schema/cache/spring-cache-3.1.xsd">
+           http://www.springframework.org/schema/cache/spring-cache-4.3.xsd">
 
   <cache:annotation-driven />
   
@@ -483,20 +483,20 @@ Memcached doesn't support cache zones or cache namespaces, so there's no such op
 </beans>
 ```
 
-All classes related to integration SSM with Spring Cache (com.google.code.ssm.spring: SSMCache, SSMCacheManager) are included in spring-cache-3.6.1.jar (com.google.code.simple-spring-memcached:spring-cache). This jar is a part of SSM project, it is not a part of Spring project.  
+All classes related to integration SSM with Spring Cache (com.google.code.ssm.spring: SSMCache, SSMCacheManager) are included in spring-cache-4.0.0.jar (com.google.code.simple-spring-memcached:spring-cache). This jar is a part of SSM project, it is not a part of Spring project.  
 
 ## Features
 ### Custom expiration time
-One expiration time for all elements in cache may be insufficient when one cache stores objects of different domain types. In such case the best solution is defining expiration per annotation but Spring 3.1 Cache doesn't support it out of the box. `ExtendedSSMCacheManager` overcomes this limitation and allow to pass expiration time as a part of cache name. To define custom expiration on method as a cache name use concatenation of specific cache name, separator (by default #) and expiration e.g.:
+One expiration time for all elements in cache may be insufficient when one cache stores objects of different domain types. In such case the best solution is defining expiration per annotation but Spring Cache doesn't support it out of the box. `ExtendedSSMCacheManager` overcomes this limitation and allow to pass expiration time as a part of cache name. To define custom expiration on method as a cache name use concatenation of specific cache name, separator (by default #) and expiration e.g.:
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xmlns:context="http://www.springframework.org/schema/context" xmlns:cache="http://www.springframework.org/schema/cache"
 	xsi:schemaLocation="
   	   http://www.springframework.org/schema/beans
-           http://www.springframework.org/schema/beans/spring-beans-3.1.xsd
+           http://www.springframework.org/schema/beans/spring-beans-4.3.xsd
            http://www.springframework.org/schema/context
-           http://www.springframework.org/schema/context/spring-context-3.1.xsd
+           http://www.springframework.org/schema/context/spring-context-4.3.xsd
            http://www.springframework.org/schema/cache 
            http://www.springframework.org/schema/cache/spring-cache-3.1.xsd">
 
@@ -614,4 +614,4 @@ Since 3.2.0 SSM cache advice runs before transaction advice. The default SSM cac
 # Contact Us
 If you have any questions, feel free to ask them on the [Google Group](http://groups.google.com/group/simple-spring-memecached). (**UPDATE**: Sorry, this link was bad up until 02 Aug '09, because I fat-fingered when creating the Google Group. I incorrectly misspelled it as 'simple-spring-memEcached'. So sorry about that!)
 
-Also, let us know if you are using SSM in your project, and we will [list it in on the Wiki](http://code.google.com/p/simple-spring-memcached/wiki/ProjectsUsingSSM). 
+Also, let us know if you are using SSM in your project, and we will [list it in on the Wiki](https://github.com/ragnor/simple-spring-memcached/wiki). 
