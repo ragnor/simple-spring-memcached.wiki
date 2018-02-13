@@ -8,7 +8,7 @@ To disable cache define system property: ` ssm.cache.disable=true`.
 Cache zone is a group of memcached servers (instances) supported by one of the available providers. Using cache zones data can be split across different groups of servers. It's useful when depending on type cached data should be separated and stored on dedicated servers, so one type of data doesn't influence (evict) another.
   * Cache zones can use different providers and settings
   * Using aliases cache zone can be visible under many names, so at the beginning data are stored on one group of servers but in the future it easy to move data associated to alias to another cache zone without changing code.
-  * By default data are stored on default cache zone. To store data on specific cache zone mark class or method with [@CacheName](https://simple-spring-memcached.googlecode.com/svn/docs/3.1.0/apidocs/com/google/code/ssm/api/CacheName.html) and provide name or alias of cache zone. The name of default cache zone is 'default'.
+  * By default data are stored on default cache zone. To store data on specific cache zone mark class or method with [@CacheName](http://ragnor.github.io/simple-spring-memcached/index.html?com/google/code/ssm/api/CacheName.html) and provide name or alias of cache zone. The name of default cache zone is 'default'.
   * Cache zones shouldn't overlap (use the same memcached servers).
 Keep in mind that all methods/classes that operate on given type of cached data should use the same cache zone, otherwise cache may be inconsistent or useless.
 
