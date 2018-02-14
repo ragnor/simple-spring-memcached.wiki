@@ -8,7 +8,7 @@
 <br />
 
 ## Version 4.0.0 (13-02-2018)
-1. Support for java base configuration (AbstractSSMConfiguration) [#25](../../issues/25).
+1. Support for java based configuration (AbstractSSMConfiguration) [#25](../../issues/25).
 1. Improve exceptions handling in Spring Cache Abstraction integration layer [#65](../../issues/65) [#73](../../issues/73).
 1. Change minimal Java version from 1.6 to 8.
 1. Support integration with Spring Cache abstraction 5.0.x and 4.3.x.
