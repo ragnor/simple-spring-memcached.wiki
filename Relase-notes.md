@@ -7,6 +7,7 @@
 1. Allow dynamically adding cache to cache manager [#78](../../issues/78).
 1. Fix issue with passing muteExceptions flag [#77](../../issues/77).
 1. Clarifications and improvements in javadoc [#75](../../issues/75),[#81](../../issues/81).
+1. Upgrade xmemcached to 2.4.5.
 1. .....
 
 <br />
