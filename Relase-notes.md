@@ -3,7 +3,10 @@
 
 ---
 ## Version 4.x (upcoming)
-1. ....
+1. Support for caching annotations in interfaces [#80](../../issues/80).
+1. Allow dynamically adding cache to cache manager [#78](../../issues/78).
+1. Clarifications and improvements in javadoc [#75](../../issues/75),[#81](../../issues/81).
+1. .....
 
 <br />
 
