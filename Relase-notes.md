@@ -7,6 +7,11 @@
 
 <br />
 
+## Version 4.1.1 (22-10-2018)
+1. Upgrade jackson to 2.8.11.2 due to security vulnerabilities.
+
+<br />
+
 ## Version 4.1.0 (22-10-2018)
 1. Support for caching annotations in interfaces [#80](../../issues/80).
 1. Allow dynamically adding cache to cache manager [#78](../../issues/78).
