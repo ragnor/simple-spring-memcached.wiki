@@ -2,7 +2,12 @@
 
 
 ---
-## Version 4.x (upcoming)
+## Version 4.1.x (upcoming)
+1. .....
+
+<br />
+
+## Version 4.1.0 (22-10-2018)
 1. Support for caching annotations in interfaces [#80](../../issues/80).
 1. Allow dynamically adding cache to cache manager [#78](../../issues/78).
 1. Fix issue with passing muteExceptions flag [#77](../../issues/77).
