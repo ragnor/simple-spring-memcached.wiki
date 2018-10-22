@@ -13,7 +13,6 @@
 1. Fix issue with passing muteExceptions flag [#77](../../issues/77).
 1. Clarifications and improvements in javadoc [#75](../../issues/75), [#81](../../issues/81).
 1. Upgrade xmemcached to 2.4.5.
-1. .....
 
 <br />
 
