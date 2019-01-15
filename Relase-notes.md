@@ -7,6 +7,11 @@
 
 <br />
 
+## Version 4.1.2 (15-01-2019)
+1. Upgrade jackson to 2.9.8 due to security vulnerabilities [#81](../../issues/83).
+
+<br />
+
 ## Version 4.1.1 (22-10-2018)
 1. Upgrade jackson to 2.8.11.2 due to security vulnerabilities.
 
