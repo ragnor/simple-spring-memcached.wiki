@@ -3,12 +3,15 @@
 
 ---
 ## Version 4.1.x (upcoming)
-1. .....
+1. Improve exception mapping and handling in spymemcached provider [#83](../../issues/83).
+1. Upgrade jackson to 2.9.9 due to security vulnerabilities.
+1. Upgrade xmemcached to 2.4.6.
+
 
 <br />
 
 ## Version 4.1.2 (15-01-2019)
-1. Upgrade jackson to 2.9.8 due to security vulnerabilities [#81](../../issues/83).
+1. Upgrade jackson to 2.9.8 due to security vulnerabilities [#83](../../issues/83).
 
 <br />
 
