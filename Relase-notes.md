@@ -3,11 +3,16 @@
 
 ---
 ## Version 4.1.x (upcoming)
+1. .....
+
+
+<br />
+
+## Version 4.1.3 (28-06-2019)
 1. Improve exception mapping and handling in spymemcached provider [#88](../../issues/88).
 1. Improve manual creation of SSMCacheManager [#84](../../issues/84). 
 1. Upgrade jackson to 2.9.9 due to security vulnerabilities.
 1. Upgrade xmemcached to 2.4.6.
-
 
 <br />
 
