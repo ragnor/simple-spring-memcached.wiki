@@ -23,7 +23,7 @@ For [spymemcached](https://github.com/couchbase/spymemcached) add dependency:
 <dependency>
   <groupId>com.google.code.simple-spring-memcached</groupId>
   <artifactId>spymemcached-provider</artifactId>
-  <version>4.1.2</version>
+  <version>4.1.3</version>
 </dependency>
 ```
 It uses _spymemcached 2.12.3_.
@@ -35,10 +35,10 @@ For [xmemcached](https://github.com/killme2008/xmemcached) add dependency:
 <dependency>
   <groupId>com.google.code.simple-spring-memcached</groupId>
   <artifactId>xmemcached-provider</artifactId>
-  <version>4.1.2</version>
+  <version>4.1.3</version>
 </dependency>	
 ```
-It uses _xmemcached 2.4.5_.
+It uses _xmemcached 2.4.6_.
 
   * aws-elasticache:
 
@@ -48,7 +48,7 @@ For [aws-elasticache](https://github.com/amazonwebservices/aws-elasticache-clust
 <dependency>
   <groupId>com.google.code.simple-spring-memcached</groupId>
   <artifactId>aws-elasticache-provider</artifactId>
-  <version>4.1.2</version>
+  <version>4.1.3</version>
 </dependency>	
 ```
 It uses _elasticache-java-cluster-client 1.1.1_.
@@ -58,7 +58,7 @@ You will need to inform your `ApplicationContext` of Simple-Spring-Memcached's c
 ```
 <import resource="simplesm-context.xml" />
 ```
-The xml file is available in simple-spring-memcached-4.1.2.jar.
+The xml file is available in simple-spring-memcached-4.1.3.jar.
 
 Simple-Spring-Memcached also requires an annotation to enable AOP access, which in turn requires the AOP namespace being defined:
 ```
@@ -280,12 +280,12 @@ Similar to standard usage of SSM you need to choose one of available java memcac
 <dependency>
   <groupId>com.google.code.simple-spring-memcached</groupId>
   <artifactId>spring-cache</artifactId>
-  <version>4.1.2</version>
+  <version>4.1.3</version>
 </dependency>
 <dependency>
   <groupId>com.google.code.simple-spring-memcached</groupId>
   <artifactId>spymemcached-provider</artifactId>
-  <version>4.1.2</version>
+  <version>4.1.3</version>
 </dependency>
 ```
 
@@ -294,12 +294,12 @@ Similar to standard usage of SSM you need to choose one of available java memcac
 <dependency>
   <groupId>com.google.code.simple-spring-memcached</groupId>
   <artifactId>spring-cache</artifactId>
-  <version>4.1.2</version>
+  <version>4.1.3</version>
 </dependency>
 <dependency>
   <groupId>com.google.code.simple-spring-memcached</groupId>
   <artifactId>xmemcached-provider</artifactId>
-  <version>4.1.2</version>
+  <version>4.1.3</version>
 </dependency>	
 ```
 
@@ -308,12 +308,12 @@ Similar to standard usage of SSM you need to choose one of available java memcac
 <dependency>
   <groupId>com.google.code.simple-spring-memcached</groupId>
   <artifactId>spring-cache</artifactId>
-  <version>4.1.2</version>
+  <version>4.1.3</version>
 </dependency>
 <dependency>
   <groupId>com.google.code.simple-spring-memcached</groupId>
   <artifactId>aws-elasticache-provider</artifactId>
-  <version>4.1.2</version>
+  <version>4.1.3</version>
 </dependency>	
 ```
 
@@ -483,7 +483,7 @@ Memcached doesn't support cache zones or cache namespaces, so there's no such op
 </beans>
 ```
 
-All classes related to integration SSM with Spring Cache (com.google.code.ssm.spring: SSMCache, SSMCacheManager) are included in spring-cache-4.1.2.jar (com.google.code.simple-spring-memcached:spring-cache). This jar is a part of SSM project, it is not a part of Spring project.  
+All classes related to integration SSM with Spring Cache (com.google.code.ssm.spring: SSMCache, SSMCacheManager) are included in spring-cache-4.1.3.jar (com.google.code.simple-spring-memcached:spring-cache). This jar is a part of SSM project, it is not a part of Spring project.  
 
 ## Features
 ### Custom expiration time
